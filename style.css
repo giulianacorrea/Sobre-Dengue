@@ -53,6 +53,7 @@ li{
 /* Style the logo link (notice that we set the same value of line-height and font-size to prevent the header to increase when the font gets bigger */
 .header a.logo {
   font-size: 40px;
+  line-height: 1.2;
   font-weight: bold;
 }
 
@@ -96,51 +97,56 @@ li{
     
 }
 
+.responsive img {
+  max-width: 100%;
+  height: auto;
+}
+
+.fonte {
+  color: #ffb4a8;
+}
+
+/* Carrossel: a foto fica em cima e as bolinhas embaixo */
 .carousel {
-  width: 50%;
-  height: 400px;
-  position: relative;
-  display: block;
-  margin-left: auto;
-  margin-right: auto;
-  
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  width: 90%;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.carousel input {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: red;
+  cursor: pointer;
 }
 
 .slides {
+  order: -1;
   width: 100%;
-  height: 100%;
-  position: absolute;
+  height: 400px;
 }
 
 .slide {
+  display: none;
   width: 100%;
   height: 100%;
-  position: absolute;
-  display: none;
 }
 
 .slide img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
-.navigation {
-  width: 100%;
-  height: 250px;
-  position: absolute;
-  bottom: 0;
-  display: flex;
-  justify-content: center;
-}
-
-.navigation label {
-  width: 20px;
-  height: 20px;
-  background-color: #ccc;
-  border-radius: 50%;
-  margin: 10px;
-  cursor: pointer;
+@media screen and (max-width: 500px) {
+  .slides {
+    height: 260px;
+  }
 }
 
 #slide1:checked ~ .slides .slide:nth-child(1),
